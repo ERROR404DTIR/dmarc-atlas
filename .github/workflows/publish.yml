@@ -1,0 +1,33 @@
+name: Import and verify project
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract and test
+        run: |
+          python3 - <<'PY'
+          import base64, io, pathlib, zipfile
+          raw = base64.b64decode(pathlib.Path("project.zip.b64").read_bytes(), validate=True)
+          with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+              for item in archive.infolist():
+                  path = pathlib.PurePosixPath(item.filename)
+                  if path.is_absolute() or ".." in path.parts:
+                      raise SystemExit("Unsafe archive path: " + item.filename)
+              archive.extractall(".")
+          PY
+          rm project.zip.b64
+          python3 -m unittest discover -s tests -v
+          python3 -m py_compile main.py
+      - name: Publish tested source
+        run: |
+          rm .github/workflows/publish.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish tested project source and documentation"
+          git push origin HEAD:main
