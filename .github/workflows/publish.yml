@@ -12,20 +12,25 @@ jobs:
         run: |
           python3 - <<'PY'
           import base64, io, pathlib, zipfile
-          raw = base64.b64decode(pathlib.Path("project.zip.b64").read_bytes(), validate=True)
+          archive_path = pathlib.Path("project.zip.b64")
+          if not archive_path.exists():
+              print("Project archive has already been imported.")
+              raise SystemExit(0)
+          raw = base64.b64decode(archive_path.read_bytes(), validate=True)
           with zipfile.ZipFile(io.BytesIO(raw)) as archive:
               for item in archive.infolist():
                   path = pathlib.PurePosixPath(item.filename)
                   if path.is_absolute() or ".." in path.parts:
                       raise SystemExit("Unsafe archive path: " + item.filename)
-              archive.extractall(".")
+                  if item.filename == ".github/workflows/ci.yml":
+                      continue
+                  archive.extract(item, ".")
+          archive_path.unlink()
           PY
-          rm project.zip.b64
           python3 -m unittest discover -s tests -v
           python3 -m py_compile main.py
       - name: Publish tested source
         run: |
-          rm .github/workflows/publish.yml
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
