@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="160" viewBox="0 0 920 160" role="img" aria-labelledby="t d">
+<title id="t">DMARC ATLAS workflow</title><desc id="d">An animated project mark showing local input moving through validation into a report.</desc>
+<defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="#101b2c"/><stop offset="1" stop-color="#1a2c40"/></linearGradient></defs>
+<rect width="920" height="160" rx="22" fill="url(#g)"/><path d="M52 80 H870" stroke="#55d6be" stroke-opacity=".35" stroke-width="3" stroke-dasharray="7 12"/>
+<g fill="none" stroke="#55d6be" stroke-width="3"><rect x="70" y="46" width="118" height="68" rx="12"/><rect x="400" y="46" width="118" height="68" rx="12"/><rect x="730" y="46" width="118" height="68" rx="12"/></g>
+<g fill="#55d6be" font-family="ui-monospace,monospace" font-size="13" font-weight="700"><text x="129" y="85" text-anchor="middle">INPUT</text><text x="459" y="85" text-anchor="middle">CHECK</text><text x="789" y="85" text-anchor="middle">REPORT</text></g>
+<circle r="8" fill="#55d6be"><animateMotion dur="3.4s" repeatCount="indefinite" path="M188 80 L400 80 L518 80 L730 80"/></circle>
+<circle cx="459" cy="80" r="24" fill="none" stroke="#55d6be" stroke-opacity=".4"><animate attributeName="r" values="20;31;20" dur="3s" repeatCount="indefinite"/></circle>
+<text x="52" y="139" fill="#91a7bd" font-family="system-ui,sans-serif" font-size="12">LOCAL-FIRST · OPEN FORMAT · REVIEWABLE OUTPUT</text>
+</svg>
